@@ -104,6 +104,8 @@ asyncio.run(main())
 - **Exact Accounting Precision:** Every currency amount, annuity P&I payment, DTI/LTV ratio, TRID cure, and QM cap uses Python `Decimal` with `ROUND_HALF_UP`.
 - **Zero External API Dependencies:** 100% deterministic offline rules and 2026 CFPB / FHFA federal threshold tables — no paid third-party API keys required.
 - **Stateless Horizontal Scaling:** Configured with `stateless_http=True` for Apify Standby Mode.
+- **Privacy & Zero Retention:** Stateless RAM-only processing with automatic SSN masking (`***-**-XXXX`) — see [PRIVACY.md](https://github.com/GledPalii/mismo-trid-mortgage-mcp/blob/main/PRIVACY.md).
+- **n8n Automation Template:** Import the ready-to-run TRID Tolerance Cure alert workflow directly from [examples/n8n-trid-cure-workflow.json](https://github.com/GledPalii/mismo-trid-mortgage-mcp/blob/main/examples/n8n-trid-cure-workflow.json).
 - **Official Registry & Directories:** Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=mismo-trid-mortgage-mcp) and [Glama MCP Connectors](https://glama.ai/mcp/connectors/io.github.GledPalii/mismo-trid-mortgage-mcp).
 
 *Keywords: MISMO 3.4 XML, MISMO 3.6, ULAD, Fannie Mae DU, Freddie Mac LPA, CFPB TRID, 12 CFR 1026.19, Loan Estimate, Closing Disclosure, Tolerance Cure Calculator, 0% Zero Tolerance, 10% Cumulative Tolerance, Qualified Mortgage, QM Points and Fees, 12 CFR 1026.43, APOR Spread, Safe Harbor QM, PITI Calculator, DTI Calculator, LTV CLTV, FHFA 2026 Conforming Loan Limits, US Mortgage Compliance MCP Server, FinTech AI Agent.*
