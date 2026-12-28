@@ -1,0 +1,163 @@
+{
+  "name": "US Mortgage CFPB TRID LE vs CD Tolerance Cure Auditor (Apify MCP)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Manual Trigger (or Replace with Webhook / Drive / Email)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/bau-mcp~mismo-trid-mortgage-mcp/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.APIFY_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"action\": \"audit_trid_le_vs_cd\",\n  \"le_fees\": [\n    {\"fee_type\": \"LoanOriginationFee\", \"amount_usd\": 1495, \"section_type\": \"OriginationCharges\", \"paid_to_type\": \"Lender\"},\n    {\"fee_type\": \"UnderwritingFee\", \"amount_usd\": 895, \"section_type\": \"OriginationCharges\", \"paid_to_type\": \"Lender\"},\n    {\"fee_type\": \"AppraisalFee\", \"amount_usd\": 550, \"section_type\": \"ServicesBorrowerDidNotShopFor\"},\n    {\"fee_type\": \"TransferTaxTotal\", \"amount_usd\": 1800, \"section_type\": \"TaxesAndOtherGovernmentFees\"},\n    {\"fee_type\": \"RecordingFeeForDeed\", \"amount_usd\": 200, \"section_type\": \"TaxesAndOtherGovernmentFees\"},\n    {\"fee_type\": \"TitleLendersCoveragePremium\", \"amount_usd\": 1200, \"section_type\": \"ServicesBorrowerDidShopFor\", \"borrower_can_shop\": true, \"provider_list_given\": true, \"borrower_selected_from_list\": true},\n    {\"fee_type\": \"SettlementOrClosingFee\", \"amount_usd\": 600, \"section_type\": \"ServicesBorrowerDidShopFor\", \"borrower_can_shop\": true, \"provider_list_given\": true, \"borrower_selected_from_list\": true}\n  ],\n  \"cd_fees\": [\n    {\"fee_type\": \"LoanOriginationFee\", \"amount_usd\": 1495, \"section_type\": \"OriginationCharges\", \"paid_to_type\": \"Lender\"},\n    {\"fee_type\": \"UnderwritingFee\", \"amount_usd\": 1195, \"section_type\": \"OriginationCharges\", \"paid_to_type\": \"Lender\"},\n    {\"fee_type\": \"AppraisalFee\", \"amount_usd\": 700, \"section_type\": \"ServicesBorrowerDidNotShopFor\"},\n    {\"fee_type\": \"TransferTaxTotal\", \"amount_usd\": 1950, \"section_type\": \"TaxesAndOtherGovernmentFees\"},\n    {\"fee_type\": \"RecordingFeeForDeed\", \"amount_usd\": 260, \"section_type\": \"TaxesAndOtherGovernmentFees\"},\n    {\"fee_type\": \"TitleLendersCoveragePremium\", \"amount_usd\": 1450, \"section_type\": \"ServicesBorrowerDidShopFor\", \"borrower_can_shop\": true, \"provider_list_given\": true, \"borrower_selected_from_list\": true},\n    {\"fee_type\": \"SettlementOrClosingFee\", \"amount_usd\": 670, \"section_type\": \"ServicesBorrowerDidShopFor\", \"borrower_can_shop\": true, \"provider_list_given\": true, \"borrower_selected_from_list\": true}\n  ],\n  \"le_lender_credit_usd\": 1000,\n  \"cd_lender_credit_usd\": 750\n}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Run CFPB TRID Tolerance Audit (bau-mcp/mismo-trid-mortgage-mcp)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-cure-gt-0",
+              "leftValue": "={{ $json.tolerance_cure_amount_usd }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "IF Mandatory TRID Cure > $0?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [800, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "alert-msg",
+              "name": "compliance_alert",
+              "value": "=TRID VIOLATION DETECTED — Mandatory Borrower Tolerance Cure: ${{ $json.tolerance_cure_amount_usd }} (0% Zero Tolerance: ${{ $json.zero_tolerance_cure_usd }}, 10% Bucket: ${{ $json.ten_percent_bucket_cure_usd }}, Lender Credit Cure: ${{ $json.lender_credit_cure_usd }}). Review before closing!",
+              "type": "string"
+            },
+            {
+              "id": "alert-md",
+              "name": "markdown_report",
+              "value": "={{ $json.markdown_report }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Format Compliance Cure Alert (Connect Slack / Email / LOS)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1080, 200]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pass-msg",
+              "name": "compliance_status",
+              "value": "=PASS — $0.00 TRID Tolerance Cure Required. Clear to close.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "name": "Clear to Close ($0 Cure)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1080, 420]
+    }
+  ],
+  "connections": {
+    "Manual Trigger (or Replace with Webhook / Drive / Email)": {
+      "main": [
+        [
+          {
+            "node": "Run CFPB TRID Tolerance Audit (bau-mcp/mismo-trid-mortgage-mcp)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run CFPB TRID Tolerance Audit (bau-mcp/mismo-trid-mortgage-mcp)": {
+      "main": [
+        [
+          {
+            "node": "IF Mandatory TRID Cure > $0?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Mandatory TRID Cure > $0?": {
+      "main": [
+        [
+          {
+            "node": "Format Compliance Cure Alert (Connect Slack / Email / LOS)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clear to Close ($0 Cure)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
