@@ -116,5 +116,7 @@ asyncio.run(main())
 ## Registry & Directory Links
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/gledpalii-mismo-trid-mortgage-mcp-h4wjn4?v=132ac745678fd767c0c586aa6c186c2f)](https://m8ven.ai/mcp/gledpalii-mismo-trid-mortgage-mcp-h4wjn4?s=readme)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gledpalii-mismo-trid-mortgage-mcp-a340b628/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gledpalii-mismo-trid-mortgage-mcp-a340b628)
+
 
 *Keywords: MISMO 3.4 XML, MISMO 3.6, ULAD, Fannie Mae DU, Freddie Mac LPA, CFPB TRID, 12 CFR 1026.19, Loan Estimate, Closing Disclosure, Tolerance Cure Calculator, 0% Zero Tolerance, 10% Cumulative Tolerance, Qualified Mortgage, QM Points and Fees, 12 CFR 1026.43, APOR Spread, Safe Harbor QM, PITI Calculator, DTI Calculator, LTV CLTV, FHFA 2026 Conforming Loan Limits, US Mortgage Compliance MCP Server, FinTech AI Agent.*
