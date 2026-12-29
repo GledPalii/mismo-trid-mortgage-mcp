@@ -106,6 +106,10 @@ asyncio.run(main())
 - **Stateless Horizontal Scaling:** Configured with `stateless_http=True` for Apify Standby Mode.
 - **Privacy & Zero Retention:** Stateless RAM-only processing with automatic SSN masking (`***-**-XXXX`) — see [PRIVACY.md](https://github.com/GledPalii/mismo-trid-mortgage-mcp/blob/main/PRIVACY.md).
 - **n8n Automation Template:** Import the ready-to-run TRID Tolerance Cure alert workflow directly from [examples/n8n-trid-cure-workflow.json](https://github.com/GledPalii/mismo-trid-mortgage-mcp/blob/main/examples/n8n-trid-cure-workflow.json).
-- **Official Registry & Directories:** Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=mismo-trid-mortgage-mcp) and [Glama MCP Connectors](https://glama.ai/mcp/connectors/io.github.GledPalii/mismo-trid-mortgage-mcp).
+- **Official Registry & Directories:** Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=mismo-trid-mortgage-mcp), [Glama MCP Connectors](https://glama.ai/mcp/connectors/io.github.GledPalii/mismo-trid-mortgage-mcp), and [mcpservers.org](https://mcpservers.org/servers/gledpalii/mismo-trid-mortgage-mcp).
+
+## Registry & Directory Links
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/gledpalii-mismo-trid-mortgage-mcp-h4wjn4?v=132ac745678fd767c0c586aa6c186c2f)](https://m8ven.ai/mcp/gledpalii-mismo-trid-mortgage-mcp-h4wjn4?s=readme)
 
 *Keywords: MISMO 3.4 XML, MISMO 3.6, ULAD, Fannie Mae DU, Freddie Mac LPA, CFPB TRID, 12 CFR 1026.19, Loan Estimate, Closing Disclosure, Tolerance Cure Calculator, 0% Zero Tolerance, 10% Cumulative Tolerance, Qualified Mortgage, QM Points and Fees, 12 CFR 1026.43, APOR Spread, Safe Harbor QM, PITI Calculator, DTI Calculator, LTV CLTV, FHFA 2026 Conforming Loan Limits, US Mortgage Compliance MCP Server, FinTech AI Agent.*
