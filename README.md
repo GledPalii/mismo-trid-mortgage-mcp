@@ -108,6 +108,11 @@ asyncio.run(main())
 - **n8n Automation Template:** Import the ready-to-run TRID Tolerance Cure alert workflow directly from [examples/n8n-trid-cure-workflow.json](https://github.com/GledPalii/mismo-trid-mortgage-mcp/blob/main/examples/n8n-trid-cure-workflow.json).
 - **Official Registry & Directories:** Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=mismo-trid-mortgage-mcp), [Glama MCP Connectors](https://glama.ai/mcp/connectors/io.github.GledPalii/mismo-trid-mortgage-mcp), and [mcpservers.org](https://mcpservers.org/servers/gledpalii/mismo-trid-mortgage-mcp).
 
+## More AI-First Commercial MCP Servers by BAU MCP
+
+- **App Store & Google Play Reviews & Intelligence MCP:** [apify.com/bau-mcp/app-store-google-play-mcp](https://apify.com/bau-mcp/app-store-google-play-mcp) — Unified iOS & Android reviews, 8-category 1–3★ pain points, version regression alerts, and competitor matrices.
+- **GAEB DA XML & DIN 276:2018-12 Construction Tender MCP:** [apify.com/bau-mcp/gaeb-din276-mcp-server](https://apify.com/bau-mcp/gaeb-din276-mcp-server) — VOB/A BoQ auditing, multi-bidder Preisspiegel anomaly detection, `.x84` bid generation, and DIN 276 classification.
+
 ## Registry & Directory Links
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/gledpalii-mismo-trid-mortgage-mcp-h4wjn4?v=132ac745678fd767c0c586aa6c186c2f)](https://m8ven.ai/mcp/gledpalii-mismo-trid-mortgage-mcp-h4wjn4?s=readme)
